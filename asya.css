@@ -1,0 +1,18 @@
+.hero {
+  position: relative;
+  padding: 100px 0;
+  background: url("T.jpg") center/cover no-repeat;
+  border-radius: 16px;
+}
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45); /* bisa dibuat lebih gelap bila perlu */
+  border-radius: 16px;
+}
+
+.hero .container {
+  position: relative;
+  z-index: 5; /* supaya teks & gambar tampil di atas background */
+}

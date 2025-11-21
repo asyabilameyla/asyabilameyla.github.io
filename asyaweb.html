@@ -1,0 +1,392 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ayaa Salon & Spa — Salon Kecantikan Mewah</title>
+  <!-- Bootstrap 5 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="asya.css">
+  <style>
+    :root{
+      --accent:#b38f6b; /* gold-ish */
+      --dark:#0f1724;
+      --muted:#6b7280;
+    }
+    *{box-sizing:border-box}
+    body{font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,"Helvetica Neue",Arial; color:#0b1220; background:#fff}
+
+    /* Hero */
+    .hero{
+      background-image:linear-gradient(180deg, rgba(15,17,36,0.6), rgba(15,17,36,0.45)), url('T');
+      background-size:cover; background-position:center; color:#fff; padding:120px 0;
+    }
+    .hero h1{font-family:'Playfair Display', serif; font-size:48px; letter-spacing: -1px}
+    .badge-rating{background:rgba(255,255,255,0.12); padding:.5rem 0.75rem; border-radius:12px}
+
+    /* Services */
+    .service-card{border-radius:16px; box-shadow:0 8px 30px rgba(12,18,30,0.06); overflow:hidden}
+
+    /* Gallery */
+    .gallery img{height:220px; object-fit:cover; border-radius:8px}
+
+    /* Testimonials */
+    .testimonial{background:linear-gradient(135deg, rgba(179,143,107,0.06), rgba(15,17,36,0.02)); border-radius:14px; padding:1.25rem}
+
+    /* Team */
+    .team img{border-radius:50%; width:120px; height:120px; object-fit:cover}
+
+    footer{background:#0b1220; color:#fff; padding:40px 0}
+
+    /* Booking form highlight */
+    .booking-card{background:#fff; border-radius:14px; box-shadow:0 12px 40px rgba(12,18,30,0.12); padding:1.25rem}
+
+    @media (max-width:767px){
+      .hero h1{font-size:34px}
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm sticky-top">
+  <div class="container">
+    <a class="navbar-brand d-flex align-items-center" href="#">
+      <div class="me-2" style="width:44px;height:44px;border-radius:10px;background:linear-gradient(135deg,var(--accent),#caa87a);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700">ES</div>
+      <div>
+        <div style="font-weight:700">Elegance Salon</div>
+        <small class="text-muted" style="font-size:12px">Beauty • Spa • Wellness</small>
+      </div>
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navMenu">
+      <ul class="navbar-nav ms-auto align-items-lg-center">
+        <li class="nav-item"><a class="nav-link" href="#services">Layanan</a></li>
+        <li class="nav-item"><a class="nav-link" href="#pricing">Paket & Harga</a></li>
+        <li class="nav-item"><a class="nav-link" href="#gallery">Galeri</a></li>
+        <li class="nav-item"><a class="nav-link" href="#team">Tim</a></li>
+        <li class="nav-item"><a class="nav-link" href="#testimonials">Ulasan</a></li>
+        <li class="nav-item ms-3"><a class="btn btn-outline-dark" href="#booking">Booking</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="container">
+    <div class="row align-items-center">
+      <div class="col-lg-7 text-white">
+        <div class="badge-rating d-inline-flex align-items-center mb-3">
+          <i class="bi bi-star-fill me-2"></i>
+          <strong>4.9</strong>
+          <small class="ms-2">(1.2k+ ulasan)</small>
+        </div>
+        <h1 class="display-5">Salon & Spa Mewah untuk Transformasi Kecantikan Anda</h1>
+        <p class="lead mt-3" style="max-width:620px">Nikmati perawatan klasik dan inovatif dalam suasana elegan — dari potong rambut artisanal hingga perawatan wajah medis estetika. Santai, bersinar, dan percaya diri lagi.</p>
+        <div class="mt-4">
+          <a href="#booking" class="btn btn-lg" style="background:var(--accent); color:#fff; border-radius:10px">Pesan Sekarang</a>
+          <a href="#services" class="btn btn-outline-light btn-lg ms-2">Lihat Layanan</a>
+        </div>
+        <ul class="list-unstyled d-flex gap-3 mt-4">
+          <li class="small text-white"><i class="bi bi-geo-alt-fill me-1"></i>Jakarta Pusat</li>
+          <li class="small text-white"><i class="bi bi-clock-fill me-1"></i>Senin - Minggu • 09:00 - 21:00</li>
+        </ul>
+      </div>
+      <div class="col-lg-5 d-none d-lg-block">
+        <div class="card booking-card">
+          <h5 class="mb-3">Cepat Booking — Slot Terbatas</h5>
+          <form id="bookingForm">
+            <div class="mb-2"><input class="form-control" type="text" placeholder="Nama Lengkap" required></div>
+            <div class="mb-2"><input class="form-control" type="tel" placeholder="Nomor Telepon" required></div>
+            <div class="mb-2"><select class="form-select" required>
+              <option value="">Pilih Layanan</option>
+              <option>Haircut & Styling</option>
+              <option>Facial Premium</option>
+              <option>Spa & Massage</option>
+              <option>Manicure & Pedicure</option>
+            </select></div>
+            <div class="d-flex gap-2">
+              <input type="date" class="form-control" required>
+              <input type="time" class="form-control" required>
+            </div>
+            <div class="mt-3 d-grid"><button class="btn btn-dark">Konfirmasi</button></div>
+            <small class="text-muted mt-2 d-block">Pembayaran dapat dilakukan di tempat. Jadwal dapat dibatalkan 12 jam sebelumnya.</small>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- SERVICES -->
+<section class="py-5" id="services">
+  <div class="container">
+    <div class="row align-items-center mb-4">
+      <div class="col-md-7">
+        <h2 class="mb-0">Layanan Unggulan Kami</h2>
+        <p class="text-muted">Dipandu oleh stylist dan terapis bersertifikat. Pilih paket yang sesuai kebutuhan kecantikanmu.</p>
+      </div>
+      <div class="col-md-5 text-md-end">
+        <a class="btn btn-outline-secondary" href="#pricing">Lihat Semua Paket</a>
+      </div>
+    </div>
+
+    <div class="row g-4">
+      <div class="col-md-4">
+        <div class="p-4 service-card h-100">
+          <img src="download (1).jpg" alt="Hair" class="w-100 mb-3" style="height: 300px; object-fit:cover; border-radius:20px">
+          <h5>Haircut Premium & Styling</h5>potongan presisi artisanal dengan sentuhan premium untuk tampilan yang mewah dan berkelas.”
+          <p class="text-muted">Potongan presisi, styling artisanal, pewarnaan modern — semua disesuaikan dengan bentuk wajah Anda.</p>
+          <div class="d-flex justify-content-between align-items-center">
+            <strong>Mulai Rp 200.000</strong>
+            <a href="#booking" class="btn btn-sm btn-outline-dark">Pesan</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="p-4 service-card h-100">
+          <img src="download (2).jpg" alt="Facial" class="w-100 mb-3" style="height:300px; object-fit:cover; border-radius:20px">
+          <h5>Facial & Perawatan Wajah</h5>Facial berteknologi estetika medis dengan analisis kulit presisi, diformulasikan untuk memperbaiki tekstur dan dehidrasi.
+          <p class="text-muted">Perawatan berbasis analisis kulit, termasuk teknologi mikrodermabrasion dan serum profesional.</p>
+          <div class="d-flex justify-content-between align-items-center">
+            <strong>Mulai Rp 350.000</strong>
+            <a href="#booking" class="btn btn-sm btn-outline-dark">Pesan</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="p-4 service-card h-100">
+          <img src="download (3).jpg" alt="Spa" class="w-100 mb-3" style="height:300px; object-fit:cover; border-radius:20px">
+          <h5>Spa & Massage Terapi</h5>pengalaman relaksasi menyeluruh dengan sentuhan aromaterapi premium untuk tubuh dan pikiran yang kembali segar.”
+
+💎 Pilihan 2 (Wellness Eksklusif)
+          <p class="text-muted">Relaksasi mendalam — pijat aromaterapi, hot stone, dan paket detox tubuh.</p>
+          <div class="d-flex justify-content-between align-items-center">
+            <strong>Mulai Rp 300.000</strong>
+            <a href="#booking" class="btn btn-sm btn-outline-dark">Pesan</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section class="py-5 bg-light" id="pricing">
+  <div class="container">
+    <div class="row mb-4">
+      <div class="col-md-8">
+        <h2>Paket Populer</h2>
+        <p class="text-muted">Pilih paket hemat untuk perawatan rutin atau upgrade untuk acara spesial.</p>
+      </div>
+    </div>
+
+    <div class="row g-4">
+      <div class="col-md-4">
+        <div class="p-4 h-100 text-center" style="border-radius:12px; background:#fff; box-shadow:0 6px 20px rgba(12,18,30,0.06)">
+          <h5>Classic</h5>
+          <p class="text-muted">Cocok untuk perawatan rutin.</p>
+          <div class="my-3"><strong>Rp 250.000</strong></div>
+          <ul class="list-unstyled text-muted mb-3">
+            <li>Potong & Styling</li>
+            <li>Manicure</li>
+            <li>15% diskon untuk facial</li>
+          </ul>
+          <a href="#booking" class="btn btn-outline-dark">Pilih Paket</a>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="p-4 h-100 text-center" style="border-radius:12px; background:linear-gradient(180deg,#fff,#fff); box-shadow:0 12px 40px rgba(12,18,30,0.08)">
+          <h5>Signature</h5>
+          <p class="text-muted">Best seller — untuk tampilan acara.</p>
+          <div class="my-3"><strong>Rp 650.000</strong></div>
+          <ul class="list-unstyled text-muted mb-3">
+            <li>Haircut + Pewarnaan</li>
+            <li>Premium Facial</li>
+            <li>Relaxing Massage 60 menit</li>
+          </ul>
+          <a href="#booking" class="btn btn-dark">Pilih Paket</a>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="p-4 h-100 text-center" style="border-radius:12px; background:#fff; box-shadow:0 6px 20px rgba(12,18,30,0.06)">
+          <h5>Bridal</h5>
+          <p class="text-muted">Paket lengkap untuk hari istimewa Anda.</p>
+          <div class="my-3"><strong>Mulai Rp 2.500.000</strong></div>
+          <ul class="list-unstyled text-muted mb-3">
+            <li>Trial + Hari H</li>
+            <li>Makeup Profesional</li>
+            <li>Hair Styling & Touch-up</li>
+          </ul>
+          <a href="#booking" class="btn btn-outline-dark">Konsultasi</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="py-5" id="gallery">
+  <div class="container">
+    <div class="row mb-4">
+      <div class="col-md-8">
+        <h2>Galeri</h2>
+        <p class="text-muted">Intip hasil karya dan suasana salon kami.</p>
+      </div>
+    </div>
+
+    <div class="row g-3 gallery">
+      <div class="col-sm-6 col-md-4"><img src="BEAUTY BAR _ B&B Acne Facial.jpg" class="w-100" alt="gallery1"></div>
+      <div class="col-sm-6 col-md-4"><img src="Cropped image of a young woman getting spa massage treatment and foot reflexology in a beauty salon_ _ Premium Photo.jpg" class="w-100" alt="gallery2"></div>
+      <div class="col-sm-6 col-md-4"><img src="download (2).jpg" class="w-100" alt="gallery3"></div>
+      
+    </div>
+  </div>
+</section>
+
+<!-- TEAM -->
+<section class="py-5 bg-light" id="team">
+  <div class="container">
+    <div class="row mb-4">
+      <div class="col-md-8">
+        <h2>Tim Profesional</h2>
+        <p class="text-muted">Stylist & terapis kami bersertifikat nasional dan internasional.</p>
+      </div>
+    </div>
+
+    <div class="row gy-4 align-items-center">
+      <div class="col-md-3 text-center team">
+        <img src="hiᰔ.jpg" alt="team1">
+        <h6 class="mt-3 mb-0">rahma</h6>
+        <small class="text-muted">Senior Stylist</small>
+      </div>
+      <div class="col-md-3 text-center team">
+        <img src="download (4).jpg" alt="team2">
+        <h6 class="mt-3 mb-0">aulya,fina</h6>
+        <small class="text-muted">Therapist & Spa</small>
+      </div>
+      <div class="col-md-3 text-center team">
+        <img src="Sabrina Carpenter ★.jpeg" alt="team3">
+        <h6 class="mt-3 mb-0">sintia luna</h6>
+        <small class="text-muted">Ahli Estetika</small>
+      </div>
+      <div class="col-md-3 text-center team">
+        <img src="credits to owner.jpg" alt="team4">
+        <h6 class="mt-3 mb-0">asya H</h6>
+        <small class="text-muted">Color Specialist</small>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="py-5" id="testimonials">
+  <div class="container">
+    <div class="row mb-4">
+      <div class="col-md-8">
+        <h2>Ulasan Pelanggan</h2>
+        <p class="text-muted">Dipercaya ribuan pelanggan — kualitas & pengalaman adalah prioritas kami.</p>
+      </div>
+    </div>
+
+    <div class="row g-4">
+      <div class="col-md-6">
+        <div class="testimonial p-4 h-100">
+          <div class="d-flex align-items-center mb-3">
+            <img src="mermaid.jpg" class="rounded-circle me-3" style="width:56px;height:56px;object-fit:cover">
+            <div>
+              <strong>yysf</strong>
+              <div class="small text-muted">Jakarta</div>
+            </div>
+            <div class="ms-auto text-warning"><i class="bi bi-star-fill"></i> <i class="bi bi-star-fill"></i> <i class="bi bi-star-fill"></i> <i class="bi bi-star-fill"></i> <i class="bi bi-star-half"></i></div>
+          </div>
+          <p class="mb-0 text-muted">"Suasana mewah, staf ramah, hasil potongannya presisi — bikin percaya diri!"</p>
+        </div>
+      </div>
+
+      <div class="col-md-6">
+        <div class="testimonial p-4 h-100">
+          <div class="d-flex align-items-center mb-3">
+            <img src="Sabrina Carpenter ★.jpeg" class="rounded-circle me-3" style="width:56px;height:56px;object-fit:cover">
+            <div>
+              <strong>asyf</strong>
+              <div class="small text-muted">Tangerang</div>
+            </div>
+            <div class="ms-auto text-warning"><i class="bi bi-star-fill"></i> <i class="bi bi-star-fill"></i> <i class="bi bi-star-fill"></i> <i class="bi bi-star-fill"></i> <i class="bi bi-star-fill"></i></div>
+          </div>
+          <p class="mb-0 text-muted">"Pijat terbaik yang pernah saya coba — benar-benar relaks. Ruangan bersih dan wangi."</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT / BOOKING SECTION -->
+<section class="py-5 bg-light" id="booking">
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-lg-6">
+        <h3>Hubungi & Booking</h3>
+        <p class="text-muted">Butuh bantuan memilih paket atau konsultasi? Hubungi kami.</p>
+        <ul class="list-unstyled">
+          <li class="mb-2"><i class="bi bi-geo-alt-fill me-2"></i> Jl. Mewah No.10, Jakarta Pusat</li>
+          <li class="mb-2"><i class="bi bi-telephone-fill me-2"></i> +62 812-3456-7890</li>
+          <li class="mb-2"><i class="bi bi-clock me-2"></i> Senin - Minggu • 09:00 - 21:00</li>
+        </ul>
+        <div class="mt-3">
+          <a class="btn btn-dark me-2" href="#">WhatsApp</a>
+          <a class="btn btn-outline-secondary" href="#">Google Maps</a>
+        </div>
+      </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="row align-items-center">
+      <div class="col-md-6">
+        <h5 style="color:var(--accent)">Elegance Salon</h5>
+        <p class="small text-muted">Menciptakan pengalaman kecantikan mewah sejak 2015.</p>
+      </div>
+      <div class="col-md-6 text-md-end">
+        <small class="text-muted">&copy; 2025 Ayaa Salon. Semua hak cipta dilindungi.</small>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+  // Simple form handlers (client-side demo)
+  document.getElementById('bookingForm')?.addEventListener('submit', function(e){
+    e.preventDefault();
+    alert('Terima kasih! Permintaan booking Anda telah diterima. Kami akan menghubungi Anda segera.');
+    this.reset();
+  });
+  document.getElementById('fullBookingForm')?.addEventListener('submit', function(e){
+    e.preventDefault();
+    alert('Booking terkirim! Silakan cek email/WA untuk konfirmasi.');
+    this.reset();
+  });
+</script>
+
+</body>
+</html>
